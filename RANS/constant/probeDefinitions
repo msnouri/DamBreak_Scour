@@ -1,0 +1,39 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1.5                                   |
+|   \\  /    A nd           | Web:      http://www.OpenFOAM.org               |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      loggingProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+surfaceElevationAnyName
+{
+    type waveGauge;
+
+    pointDistribution userDefinedDistribution;
+    N  7;
+    xValues nonuniform            	 			// 7 wave gauges
+	7  (5.12  7.32  11.42  11.82  12.02  12.12   12.62);   //added by 2.12 (Impoundment + gate thickness)
+    yValues nonuniform 
+   	7  (0.75  0.75   0.79   0.74   0.81   0.42    1 );
+    zValues uniform 0.33;//0.0005;//0.001;                     //a some location that is assumed to be in water
+    
+    add       ( 0 0 1.4);
+    axis      z;
+    stretch   1.;
+
+    // REQURIED ONLY FOR NEW FUNCTIONOBJECT IMPLEMENTATION
+    writeControl adjustableRunTime;
+    writeInterval  0.01; //0.1;
+}
+
+
+// ************************************************************************* //

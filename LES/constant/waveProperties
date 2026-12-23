@@ -1,0 +1,60 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1.5                                   |
+|   \\  /    A nd           | Web:      http://www.OpenFOAM.org               |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      environmentalProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+timeShift       0.0;
+
+seaLevel	0.4;
+
+seaLevelAsReference true;
+
+// A list of the relaxation zones in the simulation. The parameters are given
+// in <name>Coeffs below.
+
+relaxationNames (outlet);
+
+initializationName init;
+
+pName p_rgh;
+
+outletCoeffs
+{
+	        waveType	potentialCurrent;
+    		U					(0 0 0);
+                Tsoft           0;
+    relaxationZone
+    {
+        relaxationScheme Spatial;
+        relaxationShape  Rectangular;
+        beachType        Empty;
+        relaxType   OUTLET;
+        startX      (16 -2 0.4);
+        endX        (25 2 0.4);
+        orientation      (1.0 0.0 0.0);
+        relaxationWeight Exponential;
+        exponent				 14;
+    }
+}
+
+initCoeffs
+{
+    waveType    potentialCurrent;
+    U           (0 0 0);
+    Tsoft        0;
+}
+
+
+
+// ************************************************************************* //

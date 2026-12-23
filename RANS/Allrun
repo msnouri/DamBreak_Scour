@@ -1,0 +1,66 @@
+#!/bin/bash
+#------------------------------------------------------------------------------
+# Allrun
+#
+# Dam-break wave over a sand pit with a structure (Stony Brook University
+# flume), modelled with sedInterFoam. The script runs every step, from a clean
+# case to the end of the simulation. The RANS and LES cases use the same script.
+#
+# Load OpenFOAM (ESI version), sedInterFoam, waves2Foam (waveGaugesNProbes) and
+# swak4Foam (funkySetFields) before running it.
+#
+# The number of MPI ranks is numberOfSubdomains in system/decomposeParDict.
+# Each step writes to its own log.* file, and the script stops at the first
+# step that fails.
+#------------------------------------------------------------------------------
+cd "$(dirname "$0")" || exit 1
+set -e
+trap 'echo "Stopped because a step failed. See the newest log.* file."' ERR
+
+for app in foamDictionary sedInterFoam funkySetFields waveGaugesNProbes
+do
+    command -v "$app" > /dev/null || {
+        echo "$app not found. Load OpenFOAM, sedInterFoam, waves2Foam and swak4Foam first."
+        exit 1
+    }
+done
+
+nProc=$(foamDictionary -entry numberOfSubdomains -value system/decomposeParDict)
+
+# 1. Remove the output of any earlier run
+echo "1/5  Cleaning the case"
+foamListTimes -rm
+rm -rf 0 processor* constant/polyMesh constant/extendedFeatureEdgeMesh
+rm -f constant/triSurface/*.eMesh *.ftr gradPOSC.txt log.*
+
+# 2. Background mesh and surface features
+echo "2/5  blockMesh and surfaceFeatureExtract"
+blockMesh               > log.blockMesh 2>&1
+surfaceFeatureExtract   > log.surfaceFeatureExtract 2>&1
+
+# 3. snappyHexMesh in parallel, then rebuild the full mesh
+echo "3/5  snappyHexMesh on $nProc ranks"
+decomposePar            > log.decomposePar.mesh 2>&1
+mpirun -np "$nProc" snappyHexMesh -overwrite -parallel > log.snappyHexMesh 2>&1
+reconstructParMesh -constant > log.reconstructParMesh 2>&1
+rm -rf processor*
+
+# 4. Initial conditions
+echo "4/5  Initial fields"
+rm -rf 0
+cp -r 0_org 0
+funkySetFields -time 0  > log.funkySetFields 2>&1     # sand bed in the pit (alpha.solid)
+postProcess -func writeCellCentres -time 0 > log.writeCellCentres 2>&1
+waveGaugesNProbes       > log.waveGaugesNProbes 2>&1  # wave gauges from constant/probeDefinitions
+setFields               > log.setFields 2>&1          # water in the reservoir and the flume
+mv 0/alpha.water 0/gamma                              # sedInterFoam reads the water fraction as gamma
+mv 0/U 0/U.fluid                                      # and the fluid velocity as U.fluid
+
+# 5. Decompose the case and run the solver
+echo "5/5  sedInterFoam on $nProc ranks"
+decomposePar            > log.decomposePar 2>&1
+mpirun -np "$nProc" sedInterFoam -parallel > log.sedInterFoam 2>&1
+
+echo "Done"
+
+#------------------------------------------------------------------------------

@@ -1,0 +1,84 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  3.0.0                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform  1e-10;
+
+boundaryField
+{
+  
+    inlet
+    {
+        type            zeroGradient;//kqRWallFunction; //
+      //  value           uniform 1e-10;
+    }
+    outlet
+    {
+        type            zeroGradient;//kqRWallFunction; //
+      //  value           uniform 1e-10;
+    }
+    leftwall
+    {
+        type            kqRWallFunction; //zeroGradient;
+        value           uniform 1e-10;
+    }
+    rightwall
+    {
+        type            kqRWallFunction; //zeroGradient;
+        value           uniform 1e-10;
+    }
+    left
+    {
+        type            kqRWallFunction; //zeroGradient;
+        value           uniform 1e-10;
+    } 
+    right
+    {
+        type            kqRWallFunction; //zeroGradient;
+        value           uniform 1e-10;
+    }
+    bottom
+    {
+        type            kqRWallFunction; //zeroGradient;
+        value           uniform 1e-10;
+    }
+    top
+    {
+        type            zeroGradient;//kqRWallFunction; //
+      //  value           uniform 1e-10;
+    }
+    cylinder
+    {
+        type            kqRWallFunction; //zeroGradient;
+        value           uniform 1e-10;
+    } 
+ 
+    Gate
+    {
+        type            kqRWallFunction; //zeroGradient;
+        value           uniform 1e-10;
+    } 
+    Barrier
+    {
+        type            kqRWallFunction; //zeroGradient;
+        value           uniform 1e-10;
+    }      
+}
+
+
+// ************************************************************************* //

@@ -1,0 +1,208 @@
+/*--------------------------------*- C++-*----------------------------------*\\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.1.1                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+
+castellatedMesh true;
+snap            true;
+addLayers       false;
+
+geometry
+{
+   Barrier.stl
+  {
+    type triSurfaceMesh;
+    name Barrier;
+  }
+   Gate.stl
+  {
+    type triSurfaceMesh;
+    name Gate;
+  }  
+   cylinder.stl
+  {
+    type triSurfaceMesh;
+    name cylinder;
+  }
+   right.stl
+  {
+    type triSurfaceMesh;
+    name right;
+  }
+  left.stl
+  {
+    type triSurfaceMesh;
+    name left;
+  }
+
+  refinementBox   //bed
+    {
+        type searchableBox;
+        min ( 11.37  0.0 0.2);
+        max ( 13.27  1.5 0.37);
+    } 
+   surface3   //around structure (30 cm around)
+    {
+        type searchableBox;
+        min ( 11.89  0.325    0.285 );
+        max ( 12.74  1.175    1 );
+    }    
+}
+
+castellatedMeshControls
+{
+    maxLocalCells 100000;
+    maxGlobalCells 20000000;
+    minRefinementCells 0;
+    maxLoadUnbalance 0.10;
+    nCellsBetweenLevels 1;
+
+    features
+    (
+        {
+            file "Barrier.eMesh";
+            level 2;
+        }    
+        {
+            file "Gate.eMesh";
+            level 2;
+        }        
+
+        {
+            file "cylinder.eMesh";
+            level 0;
+        }
+        {
+            file "right.eMesh";
+            level 2;
+        }
+        {
+            file "left.eMesh";
+            level 2;
+        }
+       
+    );
+
+    refinementSurfaces
+    {
+      Barrier
+      {
+         level (2 2);
+      }
+      Gate
+      {
+         level (2 2);
+      }
+ 
+      cylinder
+      {
+         level (2 2);
+      } 
+       right
+      {
+         level (2 2);
+      }
+      left
+      {
+         level (2 2);
+      }
+
+    }
+
+    resolveFeatureAngle 30;
+
+    refinementRegions
+    {
+        refinementBox
+        {
+            mode inside;
+            levels ((1E15 1));
+        }
+         surface3
+        {
+            mode inside;
+            levels ((1E15 1));
+        }       
+    }
+
+    locationInMesh (4.40 0.00 0.00);
+    allowFreeStandingZoneFaces true;
+}
+
+snapControls
+{
+    nSmoothPatch 5;
+    tolerance 5.0;
+    nSolveIter 30;
+    nRelaxIter 8;
+    nFeatureSnapIter 5;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap true;
+}
+
+addLayersControls
+{
+    relativeSizes true;
+
+    layers
+    {
+        cylinder
+        {
+	        nSurfaceLayers 9;
+        }
+
+
+    }
+
+    expansionRatio 1.2;
+    finalLayerThickness 0.001;
+    minThickness 0.0000001;
+    nGrow 0;
+    featureAngle 180;
+    nRelaxIter 5;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals 3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedianAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 50;
+    nRelaxedIter 20;
+}
+
+meshQualityControls
+{
+    maxNonOrtho 80;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave 80;
+    minVol 1e-13;
+    minTetQuality -1E30;
+    minArea -1;
+    minTwist 0.05;
+    minDeterminant 0.001;
+    minFaceWeight 0.05;
+    minVolRatio 0.01;
+    minTriangleTwist -1;
+    nSmoothScale 4;
+    errorReduction 0.75;
+    relaxed
+    {
+        maxNonOrtho 80;
+    }
+}
+
+debug 0;
+mergeTolerance 1e-6;
+

@@ -1,0 +1,31 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.2.0                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      funkySetFieldDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+expressions
+(
+  alpha.solid
+  {
+    field alpha.solid;
+    keepPatches true;
+           expression "(0.5*0.61*(1+tanh(80000*(0.28-pos().z+1.55))))";
+           condition  "(pos().z<0.285) && (pos().x>=11.42) && (pos().x<13.22)";
+   // expression "0.5*0.61*(1+tanh(800*(0.28-pos().z)))";
+   // condition  "(pos().x<13.3) && (pos().x>=11.85)";
+  }
+);
+
+// ************************************************************************* //

@@ -1,0 +1,77 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1.7.1                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+
+probes
+
+{
+
+// Where to load it from
+functionObjectLibs ( "libsampling.so" );
+
+type        probes;
+
+// Name of the directory for probe data
+name        probes;
+
+// Fields to be probed
+fields (
+        p_rgh
+        U
+        p
+        k.fluid
+        Taus
+        pff
+       );
+
+probeLocations               //added by 2.12 (Impoundment + gate thickness)
+(
+   ( 11.62    0.76   0.305 )    // ADV1 - 2 cm above the bed
+   ( 12.12    0.86   0.305 )    // ADV2
+   ( 12.52    0.35   0.305 )    // ADV3
+   
+   ( 12.162 0.847  0.195  )  // PP1 - 9 cm in the bed
+   ( 12.482 0.583  0.195  )  // PP2 - 9 cm in the bed
+   ( 12.09  0.75   0.195  )  // PP3 - 9 cm in the bed - 10 cm before the structure 
+   ( 11.98  0.75   0.195  )  // PP4 - 9 cm in the bed - 21 cm before the structure 
+
+   ( 12.18  0.75  0.505  )  // PP5 - On the structure
+   ( 12.18  0.75  0.585  )  // PP6 - On the structure
+
+/////////////////////////////////////Liquefaction Check sensors///////////////////////////////////////////////
+
+// PP3 comparison
+   ( 12.09  0.75   0.15  )  // PP3 - 10 cm before the structure - under it
+   ( 12.09  0.75   0.24  )  // PP3 - 10 cm before the structure - above it
+ 
+// PP4 comparison   
+   ( 11.98  0.75   0.15  )  // PP4 - 21 cm before the structure - under it 
+   ( 11.98  0.75   0.24  )  // PP4 - 21 cm before the structure - above it
+
+// Under the Structure  
+   ( 12.315  0.75   0.06  )  // PP4 - 2 cm under the structure 
+   ( 12.315  0.75   0.04  )  // PP4 - 4 cm under the structure 
+   ( 12.315  0.75   0.02  )  // PP4 - 6 cm under the structure
+
+// After the Structure 
+   ( 12.54  0.75   0.15  )  //   10 cm after the structure - under it
+   ( 12.54  0.75   0.195 )  //   10 cm after the structure 
+   ( 12.54  0.75   0.24  )  //   10 cm after the structure - above it
+  
+   ( 12.65  0.75   0.15  )  //   21 cm after the structure - under it
+   ( 12.65  0.75   0.195 )  //   21 cm after the structure 
+   ( 12.65  0.75   0.24  )  //   21 cm after the structure - above it
+   
+       
+);
+
+
+}
+
+
+// ************************************************************************ //

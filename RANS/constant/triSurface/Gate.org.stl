@@ -1,0 +1,44 @@
+solid MATLAB
+facet normal 0.000000 -1.000000 0.000000
+  outer loop
+    vertex 2.100000 1.500000 0.400000
+    vertex 2.120000 1.500000 0.000000
+    vertex 2.120000 1.500000 0.400000
+  endloop
+endfacet
+facet normal -0.998664 -0.013316 -0.049933
+  outer loop
+    vertex 2.120000 0.000000 0.400000
+    vertex 2.100000 1.500000 0.400000
+    vertex 2.120000 1.500000 0.000000
+  endloop
+endfacet
+facet normal -0.999911 -0.013332 0.000000
+  outer loop
+    vertex 2.120000 0.000000 0.000000
+    vertex 2.120000 0.000000 0.400000
+    vertex 2.100000 1.500000 0.400000
+  endloop
+endfacet
+facet normal -0.998752 0.000000 -0.049938
+  outer loop
+    vertex 2.120000 0.000000 0.000000
+    vertex 2.100000 1.500000 0.400000
+    vertex 2.120000 1.500000 0.000000
+  endloop
+endfacet
+facet normal 0.000000 1.000000 0.000000
+  outer loop
+    vertex 2.120000 0.000000 0.000000
+    vertex 2.100000 0.000000 0.000000
+    vertex 2.100000 0.000000 0.400000
+  endloop
+endfacet
+facet normal -0.998752 -0.000000 -0.049938
+  outer loop
+    vertex 2.100000 1.500000 0.400000
+    vertex 2.120000 0.000000 0.000000
+    vertex 2.100000 0.000000 0.400000
+  endloop
+endfacet
+endsolid MATLAB

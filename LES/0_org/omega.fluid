@@ -1,0 +1,96 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.4.0                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 10.; 
+
+
+boundaryField
+{  
+    inlet
+    {
+        type            zeroGradient;//kqRWallFunction; //
+      //  value           uniform 1e-10;
+    }
+    outlet
+    {
+        type            zeroGradient;//kqRWallFunction; //
+      //  value           uniform 1e-10;
+    }
+    leftwall
+    {
+        type            omegaWallFunction;
+        value           uniform 10.;
+ //     blending        exponential;
+    }
+    rightwall
+    {
+        type            omegaWallFunction;
+        value           uniform 10.;
+ //     blending        exponential;
+    }
+    left
+    {
+        type            omegaWallFunction;
+        value           uniform 10.;
+ //     blending        exponential;
+    } 
+    right
+    {
+        type            omegaWallFunction;
+        value           uniform 10.;
+ //     blending        exponential;
+    }
+    bottom
+    {
+        type            omegaWallFunction;
+        value           uniform 10.;
+ //     blending        exponential;
+    }
+    top
+    {
+         type            zeroGradient;   
+/*        type            epsilonWallFunction; //zeroGradient; Antoine Dam break case 
+        value           $internalField;
+        blending        exponential;*/
+    }
+    cylinder
+    {
+        type            omegaWallFunction;
+        value           uniform 10.;
+ //     blending        exponential;
+    } 
+ 
+    Gate
+    {
+        type            omegaWallFunction;
+        value           uniform 10.;
+ //     blending        exponential;
+    } 
+    Barrier
+    {
+        type            omegaWallFunction;
+        value           uniform 10.;
+ //     blending        exponential;
+    }      
+     
+                
+}
+
+
+// ************************************************************************* //

@@ -1,0 +1,81 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1.5-dev                               |
+|   \\  /    A nd           | Web:      http://www.OpenFOAM.org               |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      flmb.fluid;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 4 -4 0 0 0 0];
+
+internalField   uniform 0.1;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    outlet
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    leftwall
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    rightwall
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    left
+    {
+        type            fixedValue;
+        value           uniform 0;
+    } 
+    right
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    bottom
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    top
+    {
+        type            zeroGradient;
+    }
+    cylinder
+    {
+        type            fixedValue;
+        value           uniform 0;
+    } 
+ 
+    Gate
+    {
+        type            fixedValue;
+        value           uniform 0;
+    } 
+    Barrier
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }  
+ 
+}
+
+// ************************************************************************* //
