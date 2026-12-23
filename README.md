@@ -25,11 +25,8 @@ Coordinates start at the back wall of the reservoir, with x along the flume and 
 | | RANS | LES |
 |---|---|---|
 | Fluid phase turbulence | two-phase k-ω (`twophasekOmega`) | dynamic Lagrangian subgrid model (`fluidDynamicLagrangian`) |
-| Sediment phase turbulence | laminar | dynamic Lagrangian subgrid model (`partDynamicLagrangian`) |
-| Turbulent suspension term | on (`SUS 1`) | off (`SUS 0`) |
-| Extra entries in `fvSchemes` and `fvSolution` | none | the Lagrangian averaging fields |
 
-All other settings are identical in the two folders.
+The geometry, mesh, sediment, initial conditions and time settings are identical in the two folders.
 
 ## Requirements
 
